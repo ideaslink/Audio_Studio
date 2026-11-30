@@ -1,7 +1,7 @@
 """
 TTS processing - text to speech
 
-this module contains classes for TTS processing for text to speech
+this module contains classes forTTS processing (text to speech)
 
 __author__ = "vci"
 __copyright__ = "Copyright 2026, vci"

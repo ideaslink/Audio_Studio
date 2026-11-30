@@ -12,6 +12,7 @@ dependencies = [
     "breeze-blue>=0.21.1",
     "espeakng>=1.0.5",
     "elevenlabs>=2.0.0",
+    "google-cloud-texttospeech>=2.33.0",
 ]
 
 [project.scripts]

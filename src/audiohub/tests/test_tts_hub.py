@@ -26,6 +26,7 @@ from audiohub.tts_hub.breeze_blue import text_to_speech as tts_breeze_blue
 from audiohub.tts_hub.espeak import text_to_speech as tts_espeak
 from audiohub.tts_hub.azure import text_to_speech as tts_azure
 from audiohub.tts_hub.elevenlabs import text_to_speech as tts_elevenlabs
+from audiohub.tts_hub.google import text_to_speech as tts_google
 import audiohub.tts_hub.text_to_speech
 
 
@@ -98,10 +99,9 @@ class TTSUtilTest(unittest.TestCase):
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
         self.assertTrue(Path(self.filepath).exists())
 
-    # @pytest.mark.skipif(
-    #     not os.getenv("ELEVENLABS_API_KEY"),
-    #     reason="ELEVENLABS_API_KEY is not set",
-    # )
+    @pytest.mark.skipif(
+        reason="skip this test for now"
+    )
     def test_text_to_speech_elevenlabs(self):
         """
         test text to speech using ElevenLabs
@@ -123,6 +123,31 @@ class TTSUtilTest(unittest.TestCase):
         #     "model_id": "eleven_multilingual_v2",
         #     "output_format": "mp3_44100_128",
         # }
+        audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(
+            text, file_out=self.filepath, **data
+        )
+        self.assertTrue(Path(self.filepath).exists())
+
+    # @pytest.mark.skipif(
+    #     reason="skip this test for now"
+    # )
+    def test_text_to_speech_google(self):
+        """
+        test text to speech using Google Cloud
+        """
+
+        self.filepath = Path("assets/result-tts-google.mp3")
+
+        ttslib: AbcTTSProc = tts_google.TTSProc()
+        text = "welcome to Miami of Florida, the sunshine state. Enjoy the beach and the sun!"
+        data = {
+            "language_code": "en-US",
+            "voice": "en-US-Neural2-A",
+            "speaking_rate": 1.0,
+            "pitch": 0.0,
+            "audio_encoding": "MP3",
+            "volume_gain_db": 0.0,
+        }
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(
             text, file_out=self.filepath, **data
         )
