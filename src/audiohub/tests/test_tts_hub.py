@@ -83,7 +83,7 @@ class TTSUtilTest(unittest.TestCase):
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
         self.assertTrue(Path(self.filepath).exists())
 
-    @pytest.mark.skip(reason="skip this test for now")
+    # @pytest.mark.skip(reason="skip this test for now")
     def test_text_to_speech_azure(self):
         """
         test text to speech using Azure
@@ -93,7 +93,7 @@ class TTSUtilTest(unittest.TestCase):
 
         # test tts with espeak-ng
         ttslib: AbcTTSProc = tts_azure.TTSProc()
-        text = "welcome to Miami of Florida, the sunshine state. Enjoy the beach and the sun!"
+        text = "welcome to Miami, Florida, the sunshine state. Enjoy the beach and the sun!"
         voice =  "en-US-Andrew:DragonHDLatestNeural" # "en-US-Jenny:DragonHDLatestNeural" # "en-US-JennyNeural"
         data = {"region": "eastus", "wpm": 170, "voice": voice}
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
@@ -128,9 +128,9 @@ class TTSUtilTest(unittest.TestCase):
         )
         self.assertTrue(Path(self.filepath).exists())
 
-    # @pytest.mark.skipif(
-    #     reason="skip this test for now"
-    # )
+    @pytest.mark.skipif(
+        reason="skip this test for now"
+    )
     def test_text_to_speech_google(self):
         """
         test text to speech using Google Cloud

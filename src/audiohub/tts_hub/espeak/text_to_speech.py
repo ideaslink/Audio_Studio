@@ -33,15 +33,11 @@ class TTSProc(AbcTTSProc):
         :param kvargs: optional
         :return: None
         """
-        # pass
-        ttsobj = espeakng.Speaker()
-        voice = 'en'
-        wpm = 60
         # apply attributes
-        if "voice" in kvargs:
-            voice = kvargs['voice']
-        if "wpm" in kvargs:
-            wpm = kvargs['wpm']
+        ttsobj = espeakng.Speaker()
+        voice = str(kvargs.get("voice", "en"))
+        wpm = int(kvargs.get("wpm", 160))
+
         ttsobj.voice = voice
         ttsobj.wpm = wpm
         ttsobj.say(text, wait4prev=True, export_path=file_out)

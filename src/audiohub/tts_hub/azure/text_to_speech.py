@@ -37,21 +37,26 @@ class TTSProc(AbcTTSProc):
         :return: None
         """
         api_key = os.getenv(AZURE_SPEECH_VARS.get("API_KEY", ""))
-        region = "eastus"
-        voice = 'en-US-AriaNeural'
-        wpm = 60
+        # region = "eastus"
+        # voice = 'en-US-AriaNeural'
+        # wpm = 60
         # print(f"azure api key: {api_key}, keyname: {AZURE_SPEECH_VARS.get('API_KEY', '')}")
         
         # apply attributes
-        if "region" in kvargs:
-            region = kvargs['region']
-        if "wpm" in kvargs:
-            wpm = kvargs['wpm']
-        if "voice" in kvargs:
-            voice = kvargs['voice']
+        region = str(kvargs.get("region", "eastus"))
+        wpm = int(kvargs.get("wpm", 60))
+        voice = str(kvargs.get("voice", "en-US-AriaNeural"))
+
+        # if "region" in kvargs:
+        #     region = kvargs['region']
+        # if "wpm" in kvargs:
+        #     wpm = kvargs['wpm']
+        # if "voice" in kvargs:
+        #     voice = kvargs['voice']
 
         speech_config = speechsdk.SpeechConfig(subscription=api_key, region=region)
         speech_config.speech_synthesis_voice_name = voice
+        speech_config.wpm = wpm
         audio_config = speechsdk.audio.AudioOutputConfig(filename=str(file_out))
 
         # use the default speaker as audio output.
