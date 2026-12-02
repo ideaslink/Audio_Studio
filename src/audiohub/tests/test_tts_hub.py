@@ -89,13 +89,15 @@ class TTSUtilTest(unittest.TestCase):
         test text to speech using Azure
         """
 
-        self.filepath = Path("assets/result-tts-azure.wav")
+        self.filepath = Path("assets/result-tts-azure.mp3")
 
         # test tts with espeak-ng
         ttslib: AbcTTSProc = tts_azure.TTSProc()
-        text = "welcome to Miami, Florida, the sunshine state. Enjoy the beach and the sun!"
-        voice =  "en-US-Andrew:DragonHDLatestNeural" # "en-US-Jenny:DragonHDLatestNeural" # "en-US-JennyNeural"
-        data = {"region": "eastus", "wpm": 170, "voice": voice}
+        text = "Our Miami gateway: 3 days in Miami... Sun, Sea, and Us."
+        # text = "Seagulls overhead, sand under our feet. and nowhere else we'd like to be."
+        # text = "welcome to Miami, Florida, the sunshine state. Enjoy the beach and the sun!"
+        voice = "en-US-Jenny:DragonHDLatestNeural" #  "en-US-Andrew:DragonHDLatestNeural" # "en-US-JennyNeural"
+        data = {"region": "eastus", "wpm": 140, "voice": voice}
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
         self.assertTrue(Path(self.filepath).exists())
 
@@ -112,10 +114,13 @@ class TTSUtilTest(unittest.TestCase):
         # paid plan: "21m00Tcm4TlvDq8ikWAM"  "pNInz6obpgDQGcFmaJgB"  # "EXAVITQu4vr4xnSDxMaL"  # "ErXwobaYiN019PkySvjV"  # "pNInz6obpgDQGcFmaJgB"  
 
         ttslib: AbcTTSProc = tts_elevenlabs.TTSProc()
-        text = "welcome to Miami of Florida, the sunshine state. Enjoy the beach and the sun!"
+        text = "Our Miami gateway: 3 days in Miami... Sun, Sea, and Us."
+        # text = "Seagulls overhead, sand under our feet. and nowhere else we'd like to be."
+        # text = "welcome to Miami of Florida, the sunshine state. Enjoy the beach and the sun!"
         data = {
             "voice": voice,
             "model_id": "eleven_flash_v2_5",
+            "wpm": 130,
             "output_format": "mp3_44100_128",
         }
         # data = {

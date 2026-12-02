@@ -46,12 +46,15 @@ class TTSProc(AbcTTSProc):
         voice_id = str(kvargs.get("voice", "21m00Tcm4TlvDq8ikWAM"))
         model_id = str(kvargs.get("model_id", "eleven_multilingual_v2"))
         output_format = str(kvargs.get("output_format", "mp3_44100_128"))
+        wpm = int(kvargs.get("wpm", 160))  # words per minute, optional
+        speed = float(wpm/160)
 
         client = ElevenLabs(api_key=api_key)
         audio = client.text_to_speech.convert(
             text=text,
             voice_id=voice_id,
             model_id=model_id,
+            voice_settings={"speed": speed},
             output_format=output_format,
         )
 
