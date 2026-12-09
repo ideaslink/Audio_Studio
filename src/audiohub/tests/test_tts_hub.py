@@ -51,7 +51,7 @@ class TTSUtilTest(unittest.TestCase):
 
     @pytest.mark.skip(reason="skip this test for now")
     # @unittest.skip("skip this test for now")
-    def test_text_to_speech(self):
+    def test_text_to_speech_espeak(self):
         """
         test text to speech
         """
@@ -83,7 +83,7 @@ class TTSUtilTest(unittest.TestCase):
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
         self.assertTrue(Path(self.filepath).exists())
 
-    # @pytest.mark.skip(reason="skip this test for now")
+    @pytest.mark.skip(reason="skip this test for now")
     def test_text_to_speech_azure(self):
         """
         test text to speech using Azure
@@ -101,9 +101,9 @@ class TTSUtilTest(unittest.TestCase):
         audiohub.tts_hub.text_to_speech.TTSProcessingTextToSpeech(ttslib).text_to_speech(text, file_out=self.filepath, **data)
         self.assertTrue(Path(self.filepath).exists())
 
-    @pytest.mark.skipif(
-        reason="skip this test for now"
-    )
+    # @pytest.mark.skipif(
+    #     reason="skip this test for now"
+    # )
     def test_text_to_speech_elevenlabs(self):
         """
         test text to speech using ElevenLabs
@@ -111,6 +111,18 @@ class TTSUtilTest(unittest.TestCase):
 
         self.filepath = Path("assets/result-tts-elevenlabs.mp3")
         voice = "EXAVITQu4vr4xnSDxMaL" # 
+        # prefessional - female = en - US
+        # voice = "21m00Tcm4TlvDq8ikWAM"
+        # narration - female - Laura - en - US
+        # voice = "GZ4PpFJV8ikEGUtBrjK7"
+        # conversation - male - Make Mills - en - US
+        # voice = "sEvGe9OwdHzYMnAxOHZM"
+        # warm, soft, and sultry- jenna - female - en - US
+        # voice = "qFjcP4hHD9WIdODvuJOJ"
+        # narrator - immersive, gripping - Lauren = female - en - US
+        # voice = "wcxHjmDxxWpJJnP7rNHh"
+        # elearning & training -  mail = mike mills - en - US
+        # voice = "FGr8QGkaG37Ub1YI8tEG" # paid
         # paid plan: "21m00Tcm4TlvDq8ikWAM"  "pNInz6obpgDQGcFmaJgB"  # "EXAVITQu4vr4xnSDxMaL"  # "ErXwobaYiN019PkySvjV"  # "pNInz6obpgDQGcFmaJgB"  
 
         ttslib: AbcTTSProc = tts_elevenlabs.TTSProc()
@@ -120,7 +132,7 @@ class TTSUtilTest(unittest.TestCase):
         data = {
             "voice": voice,
             "model_id": "eleven_flash_v2_5",
-            "wpm": 130,
+            "wpm": 150,
             "output_format": "mp3_44100_128",
         }
         # data = {

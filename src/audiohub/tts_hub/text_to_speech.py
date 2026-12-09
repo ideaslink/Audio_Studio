@@ -32,3 +32,14 @@ class TTSProcessingTextToSpeech(AbcTTSProc):
         :return: None
         """
         self.ttsobj.text_to_speech(text, file_out, **kvargs)
+
+    def tts_voice_list(self, gender: str, language: str = "en", age: str = "adult", **kvargs) -> list:
+        """
+        returns a list of available voices for TTS using the injected library
+        :param gender: gender of voice, e.g. male, female
+        :param language: language of voice, e.g. en, es, fr
+        :param age: age of voice, e.g. adult, child
+        :param **kvargs: additional parameters for filtering voices
+        :return: list of voices
+        """
+        return self.ttsobj.tts_voice_list(gender, language, age, **kvargs)

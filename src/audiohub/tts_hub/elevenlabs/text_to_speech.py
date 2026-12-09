@@ -42,8 +42,18 @@ class TTSProc(AbcTTSProc):
             raise ValueError(
                 "ElevenLabs API key is not set; set ELEVENLABS_API_KEY in the environment"
             )
-
-        voice_id = str(kvargs.get("voice", "21m00Tcm4TlvDq8ikWAM"))
+        # prefessional - female = en - US
+        # voice = "21m00Tcm4TlvDq8ikWAM"
+        # narration - female - Laura - en - US
+        # voice = "GZ4PpFJV8ikEGUtBrjK7"
+        # conversation - male - Make Mills - en - US
+        # voice = "sEvGe9OwdHzYMnAxOHZM"
+        # warm, soft, and sultry- jenna - female - en - US
+        # voice = "qFjcP4hHD9WIdODvuJOJ"
+        # narrator - immersive, gripping - Lauren = female - en - US
+        # voice = "wcxHjmDxxWpJJnP7rNHh"
+        # elearning & training -  mail = mike mills - en - US
+        voice_id = str(kvargs.get("voice", "FGr8QGkaG37Ub1YI8tEG"))
         model_id = str(kvargs.get("model_id", "eleven_multilingual_v2"))
         output_format = str(kvargs.get("output_format", "mp3_44100_128"))
         wpm = int(kvargs.get("wpm", 160))  # words per minute, optional
@@ -68,3 +78,31 @@ class TTSProc(AbcTTSProc):
                 for chunk in audio:
                     if chunk:
                         audio_file.write(chunk)
+
+
+    def tts_voice_list(self, gender: str, language: str = "en", age: str = "adult", **kvargs) -> list:
+        """
+        returns a list of available voices for TTS using ElevenLabs
+        :param gender: gender of voice, e.g. male, female
+        :param language: language of voice, e.g. en, es, fr
+        :param age: age of voice, e.g. adult, child
+        :param **kvargs: additional parameters for filtering voices
+        :return: list of voices
+        """
+        api_key = os.getenv(ELEVEN_LABS__VARS.get("API_KEY", ""))
+        if not api_key:
+            raise ValueError(
+                "ElevenLabs API key is not set; set ELEVENLABS_API_KEY in the environment"
+            )
+
+        client = ElevenLabs(api_key=api_key)
+        voices = client.voices.list()
+
+        filtered_voices = [
+            voice for voice in voices
+            if (gender.lower() in voice.gender.lower()) and
+               (language.lower() in voice.language.lower()) and
+               (age.lower() in voice.age.lower())
+        ]
+
+        return filtered_voices

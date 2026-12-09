@@ -68,3 +68,25 @@ class TTSProc(AbcTTSProc):
         output_path = Path(file_out)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_bytes(response.audio_content)
+
+    def tts_voice_list(self, gender: str, language: str = "en", age: str = "adult", **kvargs) -> list:
+        """
+        returns a list of available voices for TTS using Google Cloud Text-to-Speech
+        :param gender: gender of voice, e.g. male, female
+        :param language: language of voice, e.g. en, es, fr
+        :param age: age of voice, e.g. adult, child
+        :param **kvargs: additional parameters for filtering voices
+        :return: list of voices
+        """
+        client = texttospeech.TextToSpeechClient()
+        voices = client.list_voices(language_code=language).voices
+
+        filtered_voices = []
+        for voice in voices:
+            if gender and voice.ssml_gender.name.lower() != gender.lower():
+                continue
+            if age and voice.age.name.lower() != age.lower():
+                continue
+            filtered_voices.append(voice)
+
+        return filtered_voices

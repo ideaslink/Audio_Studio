@@ -77,3 +77,27 @@ class TTSProc(AbcTTSProc):
             cancellation_details = result.cancellation_details
             print(f"Speech synthesis canceled: {cancellation_details.reason}")
 
+def tts_voice_list(self, gender: str, language: str = "en", age: str = "adult", **kvargs) -> list:
+        """
+        returns a list of available voices for TTS using azure tts
+        :param gender: gender of voice, e.g. male, female
+        :param language: language of voice, e.g. en, es, fr
+        :param age: age of voice, e.g. adult, child
+        :param **kvargs: additional parameters for filtering voices
+        :return: list of voices
+        """
+        api_key = os.getenv(AZURE_SPEECH_VARS.get("API_KEY", ""))
+        region = str(kvargs.get("region", "eastus"))
+
+        speech_config = speechsdk.SpeechConfig(subscription=api_key, region=region)
+        speech_synthesizer = speechsdk.SpeechSynthesizer(speech_config=speech_config)
+
+        # retrieve voice information
+        voice_result = speech_synthesizer.get_voices_async(language).get()
+        voices = []
+        for v in voice_result.voices:
+            if (gender and v.gender != gender) or (age and v.age != age):
+                continue
+            voices.append(v.short_name)
+        
+        return voices

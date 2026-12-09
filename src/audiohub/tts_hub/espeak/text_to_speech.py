@@ -41,3 +41,25 @@ class TTSProc(AbcTTSProc):
         ttsobj.voice = voice
         ttsobj.wpm = wpm
         ttsobj.say(text, wait4prev=True, export_path=file_out)
+
+    def tts_voice_list(self, gender: str, language: str = "en", age: str = "adult", **kvargs) -> list:
+        """
+        returns a list of available voices for TTS using especk-ng
+        :param gender: gender of voice, e.g. male, female
+        :param language: language of voice, e.g. en, es, fr
+        :param age: age of voice, e.g. adult, child
+        :param **kvargs: additional parameters for filtering voices
+        :return: list of voices
+        """
+        ttsobj = espeakng.Speaker()
+        voices = ttsobj.voices
+        filtered_voices = []
+        for voice in voices:
+            if language and voice.language != language:
+                continue
+            if gender and voice.gender != gender:
+                continue
+            if age and voice.age != age:
+                continue
+            filtered_voices.append(voice)
+        return filtered_voices
